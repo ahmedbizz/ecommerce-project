@@ -1,0 +1,2044 @@
+/* =========================== Global Styles =========================== */
+html,
+body,
+#root {
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0;
+  background: linear-gradient(135deg, #f3fffd, #f6f8f8, #e3ecee);
+}
+
+main {
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* =========================== AppBar Header =========================== */
+.AppBarHeader {
+  background: rgba(0, 0, 0, 0.25) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(12px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+
+  .Toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+  }
+
+  .button {
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s ease;  
+    height: 60px;
+
+    &:hover{
+      bottom: 3px solid ;
+    }
+
+
+  }
+}
+
+// القائمة المنسدلة
+.DropDownBox {
+  position: absolute;
+  top: 130px; /* نفس ارتفاع الـ Navbar */
+  left: 0;
+  width: 100%;
+  height: 50vh;
+  background: linear-gradient(135deg, #f3fffd, #f6f8f8, #e3ecee);
+  backdrop-filter: blur(12px);
+  color: white;
+  display: flex;
+  justify-content: center;
+  gap: 100px;
+  padding: 20px;
+  padding-top: 100px;
+  z-index: 2000; /* اجعلها فوق كل العناصر */
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  &.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .brand-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+  
+    .brand-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+    margin-bottom: 20px;
+      
+      transition: color 0.3s;
+      &:hover {
+        color: #8ab37a;
+      }
+
+    }
+
+    .category-item {
+      font-size: 0.95rem;
+  
+      transition: color 0.3s;
+      &:hover {
+        color: #8ab37a;
+      }
+    }
+  }
+}
+
+
+@keyframes dropFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brand-item {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .brand-title {
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    &:hover {
+      color: #1976d2;
+    }
+  }
+
+  .category-item {
+    font-size: 0.9rem;
+    color: #666;
+    margin-left: 10px;
+    cursor: pointer;
+    &:hover {
+      color: #1976d2;
+    }
+  }
+}
+
+.TargetGroupRes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+
+}
+
+// البحث المنبثق
+.Search-Box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+
+  .Typography {
+    color: #1976d2;
+  }
+
+  .MuiOutlinedInput-root {
+    background: #fff;
+    border-radius: 8px;
+  }
+
+  .Icon-button {
+    color: #333;
+    transition: all 0.3s;
+
+    &:hover {
+      color: #1976d2;
+    }
+  }
+}
+
+// الصورة الرمزية والمستخدم
+.MuiAvatar-root {
+
+  transition: transform 0.3s;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// تحسين عند التمرير (scrolled)
+.AppBarHeader.Mui-fixed {
+  background: rgba(20, 20, 20, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+
+// =========================== Mobile Header =============================
+
+.MobileHeader{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1;
+  background-color:rgba(0,0,0,0.25) ;
+  backdrop-filter: blur(12px) saturate(160%);
+
+  color: white;
+
+  
+}
+.DrawerMobile{
+  .MuiPaper-root {
+    width: 80vw;
+    background-color: rgba(0,0,0,0.25);
+    backdrop-filter: blur(12px) saturate(160%);
+    color: white;
+  }
+}
+
+
+/* =========================== Search Box =========================== */
+.Search-Box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  padding: 10px;
+  gap: 10%;
+  overflow-y: auto;
+
+  .Typography {
+    color: white;
+    font-size: 42px;
+    font-weight: bold;
+  }
+
+  .MuiOutlinedInput-root {
+    border-radius: 5px;
+    background-color: #f5f5f5;
+    transition: all 0.3s ease;
+    width:300px;
+
+    &:hover .MuiOutlinedInput-notchedOutline {
+      border-color: #f5f5f5;
+    }
+
+    &.Mui-focused .MuiOutlinedInput-notchedOutline {
+      border-color: #f5f5f5 !important;
+      border-width: 2px;
+    }
+
+    .MuiOutlinedInput-notchedOutline {
+      border-color: #f5f5f5;
+    }
+
+    .search-input {
+      padding-left: 10px;
+    }
+
+    .search-icon {
+      color: #888;
+      transition: color 0.3s ease;
+    }
+  }
+
+  .Icon-button {
+    background-color: #f6f7f7e1;
+    color: #050505;
+    border-radius: 50px;
+    padding: 10px;
+    text-transform: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    margin: 10px;
+
+    &:hover {
+      background-color: rgba(106, 146, 146, 0.4);
+      color: #030303;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+  }
+}
+
+/* =========================== Box Products =========================== */
+.Box-Products {
+  flex: 1;
+  max-height: 50vh;
+  margin: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+/* =========================== AppBar Dashboard =========================== */
+.AppBarDashBoard {
+  background: rgba(0, 0, 0, 0.25) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(12px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+
+  .MuiButton-root {
+    color: #f3f1f1 !important;
+    font-weight: bold !important;
+    font-style: italic;
+    border-radius: 12px !important;
+    padding: 6px 16px !important;
+    transition: all 0.3s ease !important;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.15) !important;
+      transform: translateY(-2px) !important;
+    }
+  }
+}
+
+.MuiMenu-paper {
+  background: rgba(30, 30, 30, 7) !important;
+  backdrop-filter: blur(12px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  overflow: hidden !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35) !important;
+  animation: fadeInScale 0.25s ease !important;
+}
+
+.MuiMenuItem-root {
+  color: #f1f1f1 !important;
+  font-size: 14px !important;
+  padding: 10px 18px !important;
+  transition: all 0.25s ease !important;
+
+  &:hover {
+    background: none !important;
+    transform: translateX(10px) !important;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================== Cards =========================== */
+.Card {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  width: 100%;
+  padding: 32px;
+  gap: 16px;
+  box-shadow: hsla(220, 30%, 5%, 0.05) 0px 5px 15px 0px,
+              hsla(220, 25%, 10%, 0.05) 0px 15px 35px -5px;
+
+  @media (min-width: 600px) {
+    width: 450px;
+  }
+
+  body.dark & {
+    box-shadow: hsla(220, 30%, 5%, 0.5) 0px 5px 15px 0px,
+                hsla(220, 25%, 10%, 0.08) 0px 15px 35px -5px;
+  }
+}
+
+.Card-Continer,
+.Card-Continer-Dialog {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 5%;
+}
+
+/* =========================== Media Queries =========================== */
+
+/* Small devices (mobile phones) */
+@media (max-width: 600px) {
+  .Search-Box {
+    flex-direction: column;
+    gap: 10px;
+
+    .MuiOutlinedInput-root {
+      max-width: 100%;
+    }
+
+    .Icon-button {
+      width: 100%;
+    }
+  }
+
+  .Box-Products {
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .AppBarHeader .MuiOutlinedInput-root {
+    max-width: 100px;
+  }
+
+  .Card {
+    padding: 16px;
+    width: 90%;
+  }
+}
+
+/* Medium devices (tablets) */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .Search-Box {
+    flex-direction: row;
+    gap: 8%;
+  }
+
+  .Box-Products {
+    justify-content: space-around;
+    gap: 8px;
+  }
+
+  .AppBarHeader .MuiOutlinedInput-root {
+    max-width: 150px;
+  }
+
+  .Card {
+    width: 350px;
+  }
+}
+
+/* Large devices (laptops/desktops) */
+@media (min-width: 1025px) {
+  .Search-Box {
+    flex-direction: row;
+    gap: 10%;
+  }
+
+  .Box-Products {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .AppBarHeader .MuiOutlinedInput-root {
+    max-width: 200px;
+  }
+
+  .Card {
+    width: 450px;
+  }
+}
+
+/* =========================== يمكن إضافة بقية الأقسام بنفس الأسلوب =========================== */
+
+/* ============================ Cart Page =============================*/
+.loading{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  height: 50vh;
+}
+
+// ====================== Cart Order Success =====================
+
+.order-success-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  z-index: 1000;
+
+  .order-success-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .icon {
+      font-size: 3rem;
+      color: #4BB543;
+      margin-bottom: 1rem;
+    }
+
+    .title {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .order-number-text {
+      margin-bottom: 1.5rem;
+      color: #555;
+      font-size: 1rem;
+
+      .order-number {
+        font-weight: bold;
+        color: #000;
+      }
+    }
+
+    .continue-btn {
+      background: #4BB543;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+
+      &:hover {
+        background: #3e9e3d;
+      }
+    }
+  }
+  @media (max-width: 768px) {
+    .order-success-card {
+      padding: 1.5rem;
+      .icon {
+        font-size: 2.5rem;
+      }
+      .title {
+        font-size: 1.25rem;
+      }
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .order-success-card {
+      width: 70%;
+    
+      .icon {
+        font-size: 2rem;
+      }
+      .title {
+        font-size: 1.1rem;
+      }
+      .order-number-text {
+        font-size: 0.9rem;
+      }
+    }
+  }
+
+
+
+
+
+}
+
+// Responsive
+
+
+
+.CartContiner {
+  padding: 20px;
+
+  .Table {
+    .product-img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+  }
+
+  // 📱 الكروت في الموبايل
+  .mobile-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .cart-card {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+      .row-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        img {
+          width: 90px;
+          height: 90px;
+          border-radius: 12px;
+          object-fit: cover;
+        }
+
+        .product-name {
+          font-size: 16px;
+          font-weight: bold;
+          flex: 1;
+        }
+      }
+
+      .row-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+
+        .price {
+          font-weight: bold;
+          color: #1976d2;
+        }
+
+        .quantity-control {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .delete-btn {
+          color: red;
+        }
+      }
+    }
+  }
+  .empty-cart{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    height: 50vh;
+  }
+
+  .cart-summary{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    align-content: center;
+    align-self: center;
+
+    width: 100%;
+    .PaymentMethod{
+      margin: 10px;
+      padding: 10px;
+      min-height: 30vh;
+      width: 70%;
+      .RadioGroup{
+
+        width: 100%;
+
+        gap: 10px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 125px);
+        grid-auto-rows: 58px;
+      }
+    }
+    .AmountPrice{
+      margin: 10px;
+      padding: 10px;
+      min-height: 30vh;
+      width: 30%;
+
+    }
+    @media (max-width: 600px) {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      .PaymentMethod{
+        min-height: 10vh;
+        width: 100%;
+
+      }
+      .AmountPrice{
+
+        min-height: 10vh;
+        width: 100%;
+  
+  
+      }
+
+    }
+
+  }
+}
+
+/* =========================== User Orders Styles =========================== */
+.Display-UserOrderItem-Continer{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+
+
+
+  
+  .mobile-cards{
+  
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+  .order-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+      .order-card {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 12px;
+        background: #fff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  .order-info{
+    display: flex;
+    justify-content:  space-between;
+    align-items: center;
+    gap: 12px;
+  }
+        .row-top {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+  
+          img {
+            width: 90px;
+            height: 90px;
+            border-radius: 12px;
+            object-fit: cover;
+          }
+  
+          .product-name {
+            font-size: 16px;
+            font-weight: bold;
+            flex: 1;
+          }
+        }
+  
+        .row-bottom {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-top: 12px;
+  
+          .price {
+            font-weight: bold;
+            color: #1976d2;
+          }
+  
+          .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          }
+  
+          .delete-btn {
+            color: red;
+          }
+        }
+      }
+      @media (max-width: 600px) {
+        .order-head *{
+          
+          font-size: 12px !important;
+
+        }
+      }
+  }
+}
+
+/* =========================== Table Styles =========================== */
+.Display-Item-Continer{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+}
+.TableHead {
+
+  width: auto;
+  background-color: hsla(220, 30%, 5%, 0.05);
+  box-shadow: 
+    hsla(220, 30%, 5%, 0.05) 0px 5px 15px 0px, 
+    hsla(220, 25%, 10%, 0.05) 0px 15px 35px -5px;
+}
+
+.TableRow:hover {
+  background-color: rgba(141, 189, 189, 0.4);
+}
+
+/* =========================== Search Panel =========================== */
+.Button_Search_Panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+
+  gap: 500px; // مسافة كبيرة للشاشات الكبيرة
+
+  .MuiOutlinedInput-root {
+    border-radius: 5px;
+    background-color: #f5f5f5;
+    transition: all 0.3s ease;
+    max-width: 300px;
+    flex-grow: 1;
+
+    &:hover {
+      background-color: #e0e0e0;
+    }
+
+    &.Mui-focused {
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .search-input {
+      padding-left: 10px;
+    }
+
+    .search-icon {
+      color: #888;
+      transition: color 0.3s ease;
+    }
+  }
+
+  .Mui-focused .search-icon {
+    color: rgba(106, 146, 146, 0.4);
+  }
+
+  .create-button {
+    background-color: #1a1b1b50;
+    color: #fff;
+    border-radius: 15px;
+    padding: 5px 10px;
+    text-transform: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+
+    &:hover {
+      background-color: rgba(106, 146, 146, 0.4);
+      color: #030303;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column; // ترتيب عمودي
+    gap: 15px; // مسافة أقل
+
+    .MuiOutlinedInput-root {
+      max-width: 100%; // البحث يملأ العرض
+    }
+
+    .create-button {
+      width: 100%; // الزر يملأ العرض
+    }
+  }
+}
+
+/* =========================== Pagination =========================== */
+.Pagination {
+  border-radius: 8px;
+  padding: 5px;
+  display: inline-flex;
+
+  .MuiPaginationItem-root {
+    color: #ffffff;
+    background-color: #504c4c;
+
+    &:hover {
+      background-color: #575857 !important;
+      color: #ffffff;
+    }
+  }
+
+  .Mui-selected {
+    background-color: #030303 !important;
+    color: #ffffff;
+  }
+}
+
+/* =========================== Home Page =========================== */
+.ads-container-home {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+
+  .Button_titel_Panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    padding: 30px;
+    gap: 500px;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      padding: 15px;
+    }
+  }
+
+  .Icon-button {
+    background-color: #94979750;
+    color: #050505;
+    border-radius: 50px;
+    padding: 10px;
+    text-transform: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    margin: 10px;
+
+    &:hover {
+      background-color: rgba(106, 146, 146, 0.4);
+      color: #030303;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  .title {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 27px;
+
+    @media (max-width: 768px) {
+      font-size: 22px;
+      text-align: center;
+    }
+  }
+
+  .slide {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+
+    img {
+      width: 100%;
+      height: 600px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .slick-slide {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+      }
+    }
+    
+  }
+}
+
+/* =========================== Ads Page =========================== */
+.ads-container {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+
+  .slide {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+
+    img {
+      width: 100%;
+      height: 70vh;
+      object-fit: cover;
+      display: block;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4); // طبقة تعتيم
+    }
+
+    .GO_TO_SHOP_BT {
+      position: absolute;
+      top: 50%;
+      left: 45%;
+      background: rgba(0, 0, 0, 0.4);
+      width: 200px;
+      height: 70px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+
+      &:hover {
+        background: rgba(106, 146, 146, 0.6);
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .slide {
+      width: 100%;
+      height: 90vh;
+      .GO_TO_SHOP_BT {
+        width: 150px;
+        height: 50px;
+        left: 30%;
+        top: 55%;
+      }
+      img {
+        width: 100%;
+        height: 30vh;
+        object-fit: cover;
+        display: block;
+      }
+    }
+  }
+}
+
+/* =========================== Panel Container =========================== */
+.Panel-container {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+
+  .Box-Panel {
+    width: 90%;
+    min-height: calc(100vh - 40px);
+    margin: 20px auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+
+    @media (max-width: 768px) {
+      margin: 5px auto;
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(auto-fill, minmax(200px, 1fr));
+    }
+  }
+}
+
+/* =========================== Products Main Container =========================== */
+.Products-Main-container {
+  width: 100%;
+  height: 100vh;
+  margin: 30px 0;
+  padding: 0;
+}
+
+.Card-Product {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08), 0 8px 25px rgba(0,0,0,0.05);
+  position: relative;
+  transition: transform 0.3s ease;
+  height: 420px; // 👈 هذا يحافظ على ثبات الكارد مهما تغيّر المحتوى أو الصورة
+
+  .CardMedia {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    &:hover {
+      cursor: pointer;
+      img {
+        transform: scale(1.2); // 👈 تكبير الصورة داخل الكارد بدل تمديدها
+      }
+    }
+  }
+
+  .CardContent {
+    padding: 10px;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+
+    .title { font-size: 1.1rem; font-weight: 600; color: #222; }
+    .Description { font-size: 0.9rem; color: #666; }
+    .Price { font-size: 1rem; font-weight: 700; color: #007bff; margin-top: auto; }
+  }
+
+
+
+  .CardMedia:hover + .CardContent {
+    display: none;
+      }
+    
+      .CardMedia:hover {
+        height: 100%;       
+        img {
+          height: 100%;
+        
+        }
+      }
+  @media (min-width: 1200px) { max-width: 350px; }
+  @media (max-width: 992px) { max-width: 300px; }
+  @media (max-width: 600px) { max-width: 90%; }
+
+  body.dark & {
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+  }
+}
+
+
+/* =========================== Products Container =========================== */
+.Products-container {
+  display: flex;
+  flex-direction: column;
+  margin: 2% auto;
+  width: 100%;
+
+  .Head-Side {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 80px;
+    padding: 0 20px;
+    background: rgba(102, 101, 101, 0) !important;
+    border-radius: 14px !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+
+    .Button {
+      height: 50px;
+      font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+      gap: 8px;
+      margin: 5px;
+      cursor: pointer;
+      color: #111;
+
+      &:hover,
+      &:active {
+        color: gray;
+        background-color: transparent;
+        box-shadow: none;
+      }
+    }
+  }
+
+  .Main-Side {
+    display: flex;
+    flex: 1;
+    gap: 25px;
+
+    .Filter-Side {
+      flex: 0 0 250px;
+      max-width: 250px;
+      height: calc(100vh - 80px);
+      position: sticky;
+      top: 80px;
+  
+      background: rgba(102, 101, 101, 0) !important;
+      border-radius: 14px !important;
+      border: 1px solid rgba(224, 218, 218, 0.2) !important;
+      overflow: hidden !important;
+
+
+
+  
+
+      @media (max-width: 768px) {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 80%;
+        max-width: 300px;
+        z-index: 200;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        border-radius: 0;
+      }
+    }
+
+    .Main-Box-Products {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    
+
+      .Box-Products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    
+        padding: 10px;
+        width: 100%;
+        min-height: calc(100vh - 120px);
+        
+      }
+
+      .MuiPagination-root {
+        justify-content: center;
+        margin: 20px 0;
+      }
+    }
+  }
+}
+
+/* ---------- Media Queries for smaller screens ---------- */
+@media (max-width: 1024px) {
+  .Products-container {
+    .Main-Side {
+      flex-direction: column;
+
+      .Filter-Side {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+        color: white;
+        background: rgba(30, 30, 30, 0.7) !important;
+        backdrop-filter: blur(12px) saturate(150%) !important;
+        -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+        border-radius: 14px !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        overflow: hidden !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35) !important;
+      
+      }
+
+      .Main-Box-Products {
+        .Box-Products {
+          grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .Products-container {
+    .Head-Side {
+      display: flex;
+      justify-content: space-between;
+    
+  
+
+      .Button {
+        font-size: clamp(0.7rem, 2vw, 1rem);
+    
+      }
+    }
+
+    .Main-Side {
+      .Main-Box-Products {
+        .Box-Products {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+      }
+    }
+  }
+}
+
+/* =========================== Price Slider =========================== */
+.PriceSlider {
+  width: 100%;
+  margin: 20px 0;
+
+  .MuiSlider-root {
+    color: #6aa292;
+    height: 6px;
+
+    &.Mui-disabled {
+      color: #ccc;
+    }
+  }
+
+  .MuiSlider-track {
+    border: none;
+    background: linear-gradient(90deg, #6aa292, #3a7d6f);
+    height: 6px;
+    border-radius: 3px;
+  }
+
+  .MuiSlider-rail {
+    color: #d0d0d0;
+    opacity: 1;
+    height: 6px;
+    border-radius: 3px;
+  }
+
+  .MuiSlider-thumb {
+    height: 24px;
+    width: 24px;
+    background-color: #fff;
+    border: 2px solid #6aa292;
+
+    &:hover,
+    &.Mui-focusVisible,
+    &.Mui-active {
+      box-shadow: 0 0 0 8px rgba(106, 162, 146, 0.16);
+    }
+  }
+
+  .MuiSlider-valueLabel {
+    background-color: #6aa292;
+    color: #fff;
+    font-weight: bold;
+    top: -30px;
+  }
+
+  .MuiSlider-mark {
+    background-color: #6aa292;
+    height: 8px;
+    width: 2px;
+  }
+}
+
+/* =========================== Image Box =========================== */
+.ImageBox {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .GO_TO_SHOP_BT {
+    color: black;
+    border-radius: 30px;
+    position: absolute;
+    top: 80%;
+    left: 5%;
+    background: #fff;
+    width: 90px;
+    height: 30px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+}
+
+
+
+/* =========================== Global Links =========================== */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+.SignBoxContiner {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* ===== Slider Section ===== */
+  .slide {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+
+    img {
+      width: 100%;
+      height: 70vh;
+      object-fit: cover;
+      display: block;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4); // طبقة تعتيم سوداء
+    }
+
+    .GO_TO_SHOP_BT {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-weight: bold;
+      text-align: center;
+      width: 200px;
+      height: 70px;
+      border-radius: 35px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.8);
+      }
+    }
+  }
+
+  /* ===== Login Card ===== */
+  .login-Card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30%;
+    height: auto;
+    padding: 30px;
+    border-radius: 30px;
+    background: rgba(212, 209, 209, 0.25) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+    backdrop-filter: blur(12px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  
+    /* شاشات متوسطة (مثل اللابتوبات الصغيرة) */
+    @media (max-width: 1300px) {
+      width: 30%;
+      padding: 24px;
+    }
+  
+    /* شاشات التابلت */
+    @media (max-width: 900px) {
+      width: 60%;
+      padding: 22px;
+    }
+  
+    /* شاشات الجوال */
+    @media (max-width: 600px) {
+      width: 85%;
+      padding: 20px;
+      height: auto;
+      border-radius: 20px;
+    }
+  
+    .loginButton {
+      background-color: #020202;
+      border-radius: 30px;
+    }
+  
+    .SingupButton {
+      background-color: #fff;
+      color: #020202;
+      border: 1px solid #020202;
+      border-radius: 30px;
+    }
+  
+    .ForgotPassword {
+      color: #020202;
+      text-decoration: none;
+      font-weight: bold;
+  
+      @media (max-width: 600px) {
+        font-size: 10px;
+      }
+    }
+  
+    .MuiOutlinedInput-root {
+      border-radius: 30px;
+      background-color: #f5f5f5;
+      transition: all 0.3s ease;
+      max-width: 500px;
+      flex-grow: 1;
+  
+      &:hover .MuiOutlinedInput-notchedOutline {
+        border-color: #f5f5f5;
+      }
+  
+      &.Mui-focused .MuiOutlinedInput-notchedOutline {
+        border-color: #f5f5f5 !important;
+        border-width: 2px;
+      }
+  
+      .MuiOutlinedInput-notchedOutline {
+        border-color: #f5f5f5;
+      }
+    }
+  }
+  
+}
+
+// ===========================sing up =======================
+.signup-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 20px;
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.signup-title {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  .Button{
+    background-color: #000;
+    border-radius: 30xp;
+  }
+}
+
+.signup-avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-bottom: 20px;
+ 
+
+  .avatar-wrapper {
+    position: relative;
+
+
+    .MuiAvatar-root {
+      width: 100px;
+      height: 100px;
+      transition: 0.3s;
+    }
+
+    .camera-icon {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: white;
+      border-radius: 50%;
+      padding: 4px;
+    }
+  }
+}
+
+.signup-social {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  margin-top: 15px;
+ 
+  Button{
+    color: #000;
+    border-color: #000;
+  }
+
+}
+
+.divider {
+  margin: 20px 0;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .signup-card {
+    padding: 20px;
+  }
+}
+
+
+
+
+/* ===== Popper العام ===== */
+.MuiPopper-root,
+.MuiAutocomplete-popper {
+  .MuiPaper-root {
+    display: flex;
+    justify-content: center;
+    color: white;
+    background: rgba(30, 30, 30, 0.75) !important; /* زيادة التباين قليلًا */
+    backdrop-filter: blur(12px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35) !important;
+    animation: fadeInScale 0.25s ease !important;
+    overflow: auto;  // لتفعيل السكروول إذا احتاج
+    scrollbar-width: none; // Firefox
+    -ms-overflow-style: none; // IE/Edge
+
+    &::-webkit-scrollbar {
+      display: none; // Chrome/Safari/Edge
+    }
+
+    /* تحسين التنسيق الداخلي في Autocomplete */
+    .MuiAutocomplete-listbox {
+      padding: 5px;
+      gap: 4px;
+    }
+  }
+
+  /* ضبط النص داخل Autocomplete */
+  &.MuiAutocomplete-popper {
+    .MuiPaper-root {
+      justify-content: flex-start; /* محاذاة العناصر للجانب الأيسر */
+    }
+  }
+}
+
+/* ===== قائمة اللغة EN/AR ===== */
+#EN_AR_List {
+  max-width: 50px;
+  max-height: 60px;
+
+  &:hover {
+    color: teal;
+    background-color: transparent;
+  }
+
+  .MuiTypography-root {
+    color: inherit;
+  }
+}
+
+/* ===== Header ===== */
+.Box_header_1 {
+  background-color: rgba(26, 27, 27, 0.3);
+  color: inherit;
+  max-height: 50px;
+}
+
+/* ===== Pages Containers ===== */
+.RoleCreatePageContiner,
+.GroupUpdatePageContiner,
+.CategoryUpdatePageContiner {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  height: 50vh;
+}
+
+
+
+
+
+
+
+/* ===================== Pages Containers ===================== */
+.RoleCreatePageContiner,
+.GroupUpdatePageContiner,
+.CategoryUpdatePageContiner {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  height: 50vh;
+  padding: 10px; // مساحة داخلية بسيطة للشاشات الصغيرة
+}
+
+/* ===================== Product Details ===================== */
+.ProductDetailsContainer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 10px;
+  width: 100%;
+
+
+  /* ---------- Image Side ---------- */
+  .ImageSide {
+    flex: 1 1 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px;
+    gap: 10px;
+    img {
+      width: 700px;
+      height: 700px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    @media (max-width: 768px) {
+      display: flex;
+      flex-direction: column;
+      .ImageList{
+        display: flex;
+      }
+      img {
+        width: 100%;
+        height: 400px;
+      }
+    }
+  }
+
+  /* ---------- Details Side ---------- */
+  .DetailsSide {
+    flex: 1 1 400px;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 50px;
+
+
+  
+  
+    .Title {
+      .ProductName {
+        font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+        font-weight: 500;
+        margin-bottom: 10px;
+      }
+
+      .ProductDescription {
+        font-size: clamp(0.9rem, 1.5vw, 1rem);
+        color: #555;
+        margin-bottom: 15px;
+        line-height: 1.5;
+        white-space: pre-line;
+      }
+
+      .ProductPrice {
+        font-size: clamp(1.1rem, 2vw, 1.4rem);
+        font-weight: bold;
+        color: #070707;
+      }
+    }
+
+    /* Color Options */
+    .ColorOptions {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 60px);
+      gap: 12px;
+
+      .ColorCircle {
+        width: 50px;
+        height: 50px;
+        border-radius: 8px;
+        border: 2px solid #ddd;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: scale(1.08);
+          border-color: #888;
+        }
+        &.selected {
+          border-color: #000;
+          transform: scale(1.1);
+        }
+      }
+    }
+
+    /* Size Options */
+    .SizeOptions {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 12px;
+
+      .SizeButton {
+        padding: 10px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        color: #000;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+
+        &:hover,
+        &.selected {
+          background-color: #000;
+          color: #fff;
+          border-color: #000;
+        }
+      }
+    }
+    
+
+    /* Action Buttons */
+    .ActionButtons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      button {
+        padding: 14px 20px;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      .AddToCart {
+        background-color: #000;
+        color: #fff;
+        border: none;
+        &:hover {
+          background-color: #444;
+        }
+      }
+
+      .Faveorite {
+        background-color: #fff;
+        color: #000;
+        border: 1px solid #ddd;
+        &:hover {
+          border-color: #000;
+        }
+      }
+    }
+
+    /* Extra Infos */
+    .ExtraInfos {
+      font-size: 0.9rem;
+      color: #777;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+
+  /* ---------- Recommended Products ---------- */
+  .YouWillLike {
+    margin-top: 50px;
+    width: 100%;
+
+    .SectionTitle {
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .ProductsGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+  }
+}
+
+/* ===================== Footer ===================== */
+.Footer {
+  background-color: #111;
+  color: #fff;
+  padding: 2rem 1rem;
+
+  .Head-Footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+
+    .Head-left,
+    .Head-right {
+      flex: 1 1 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+
+      .MuiMenuItem-root {
+        color: #ccc;
+        font-size: 0.95rem;
+        transition: color 0.3s;
+        &:hover {
+          color: #fff;
+        }
+      }
+
+      .MuiIconButton-root {
+        color: #ccc;
+        transition: transform 0.3s, color 0.3s;
+        &:hover {
+          transform: scale(1.2);
+          color: #fff;
+        }
+      }
+    }
+
+    .Head-Main {
+      flex: 2 1 400px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      text-align: start;
+
+      .Footer-section {
+        min-width: 150px;
+        margin-bottom: 1rem;
+
+        .Footer-title {
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+          font-size: 1rem;
+        }
+
+        .Footer-item {
+          color: #ccc;
+          font-size: 0.9rem;
+          margin-bottom: 0.4rem;
+          cursor: pointer;
+          transition: color 0.3s;
+          &:hover {
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+
+  .bottom-Footer {
+    border-top: 1px solid #333;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    .bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .MuiIconButton-root {
+        color: #ccc;
+        &:hover {
+          color: #fff;
+        }
+      }
+
+      span,
+      p {
+        color: #ccc;
+      }
+    }
+
+    .bottom-right {
+      color: #999;
+    }
+  }
+
+  /* Responsive design */
+  @media (max-width: 768px) {
+    .Head-Footer {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .Head-Main {
+      justify-content: center;
+    }
+
+    .bottom-Footer {
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: center;
+    }
+  }
+}
+
+/* ===================== Orders Page ===================== */
+.Card-Continer-Dialog-Orders {
+  .MuiDialog-paper {
+    width: 100% !important;
+    max-width: 1200px !important;
+    height: auto;
+    max-height: 90vh;
+    border-radius: 14px;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .Table {
+    width: 98.5%;
+    margin: 10px;
+    box-shadow: hsla(220, 30%, 5%, 0.05) 0px 5px 15px 0px,
+      hsla(220, 25%, 10%, 0.05) 0px 15px 35px -5px;
+  }
+}
